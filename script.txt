@@ -1,0 +1,2604 @@
+1.)words vs keywords
+                    ->js me jinse kuchh ho sakta hai wo saare words js ke keywords hai
+                    ->aur jiska matalab js me nhi hota hai use word kahte hai 
+
+
+                    ex- word me aate hai-> tumhara naam mera naam 
+
+                    ex- keywords me aate hai-> var let const
+
+
+-------------------------------------part1-----------------------------------------------
+2.)variables & declarations
+
+mindset->program start se end tk kuchh chiz yaad kr sahta hai agar aap chaho jaise  jb hum game khelte hai to uski kuchh life hoti hai kuchh score hota hai to ye chize hai store krke k rakhne hoti hai throut this jourey yaa fir aap atm machine me card ko inject karte hai to to atm machine aapko yaaad karke rakhegi agar wo card aapka hai to atm machine ko aapka yaaad karke rakhana hoga agar atm machine aapka naam bhul jaye to kya wo paise nikal payegi?? to aise saari chize jo aapko thodi der k liye store krani padti hai use hum variable me karte hai 
+
+
+.)var,let , const--line-by-line comparison
+
+//var a = 12;
+//var username = (shrey);
+//var ans = ((23*12-89)%45)*122;
+
+a = 12;✅
+var a;✅
+var a = 12;✅
+let a;✅
+let a = 12;✅
+const a = 12;✅
+const a;--> ye error dega❎
+
+-----------------------------------------------------------------------------------------
+declarations and initialization
+
+var a; // declare karna 
+var a = 12; // declare and initialize
+let a;
+let a = 12;
+
+var :->
+       - window mein add karta hai
+       - function scoped hota hai
+       - aap fir se declare kr sakte ho wo same name se and error nhi aayega
+
+let :->
+        - let window mein add nhi  karta hai
+        - block scoped hota hai
+        -aap fir se declare nhi kr sakte ho 
+
+const :->
+
+
+var a = 12;
+var a = 30;
+
+ab ise let sath try karo
+
+let a = 12;
+let a = 30;
+kya dekhne ko milta hai ?
+const--tb prayog hota hai jb aap ko pta hai ki  value nhi badalegi
+
+-----------------------------------------------------------------------------------------
+scope (global, block , functional)
+
+var a = 12; 
+global scope-> jo khule me bana ho jisme koi karliy brases na ho 
+ 
+{} ise kahte hai block -> ab iske ander jo likhoge wo block scope hota hai
+                       ->var block respect nhi krta hai
+
+{
+    var b = 12;
+}
+
+function abcd(){
+    if (true){
+        var c = 12;
+    }
+}
+function abcd(){
+    if (true){
+        let c = 12;
+    }
+}
+
+-----------------------------------------------------------------------------------------
+reassignment & redeclaration
+
+var a = 12;
+a = 32; ->yaha pe a ko reassign kiya hai aur var me ye hota hai
+var a = 24 -> ye huaa redeclaration aur var me ye hota hai
+
+
+let b = 23;
+b =32; ->yaha pe a ko reassign kiya hai aur let me ye hota hai
+let a = 24 -> ye huaa redeclaration aur ye let me nhi hota hai
+
+var a;->declare
+var a = 12; initialization
+a = 14 ; reassign
+var a; redeclaration
+-----------------------------------------------------------------------------------------
+temporal dead zone/tdz -> js ko pta to hai ki variable exist krta hai  pr wo aapko value nhi de sakta 
+-ye let and const dono me hota hai
+-variable k initialization k upper jitna bhi space hai use hi tdz kahte hai
+
+console.log(a);
+
+let a = 21;
+
+-----------------------------------------------------------------------------------------
+hoisting impact per type
+
+var - hoist - undefined
+let - hoist - X
+const - hoist -X 
+
+hoisting-> ek variable ko js mein bannate hai to wo variable do hisso mein toot jaata hai and uska declare part upar chala jaata hai and uska initialization part neeche reh jata hai
+ 
+var a= undefined;⬆️
+var a = 12;        |
+                 |
+var a= undefined;|
+a = 12;
+
+-----------------------------------------------------------------------------------------
+console.log(nm);
+var nm = "shrey";
+
+        var = undefined;    ⬆️
+ans ->  console.log(nm);    |  ans- undefined mila
+                            |
+        //var = undefined;-X
+        nm = "shrey";
+
+-----------------------------------------------------------------------------------------
+console.log(age);
+let age = 25;
+
+
+let age;
+console.log(age); //let me tdz me console ho raha hai isiliye yaha pe refrens error aa raha 
+let age;X
+age = 25;
+
+-----------------------------------------------------------------------------------------
+
+var x = 1;//global
+{
+    var x = 2;//global
+
+}
+consloe.log(x); //2
+
+var block ko respect  nhi karta hai 
+var x =1 ; jo bana hai wo global me bana hai aur jo block k ander hai wo bhi global me hi mana jayega jb humne var x = 1; to ek dibba bana usme 1 chala gaya ab hum 1 X karke usme 2 daal  diye isiliye jb hum consloe karte hai to humko 2 ans milta hai.
+
+-----------------------------------------------------------------------------------------
+let a = 10 ; //block scope //global me bana
+ {
+    let a = 20;
+    console.log("Inside:",a); //chuki let block ko respect karta hai to ye block k ander hi use kiya ja sakta hai to yaha pe console karne pe 20 ans melega 
+ }
+ console.log("Outside:",a); aur ye global bana a ko print karega 
+
+
+ overall block k ander wala a print hoga 20
+        fir global wala print hoga 10 to ans 20 10 aayega
+
+let a =10;
+{
+    console.log("inside:",a); pahle ye check karega ki block me declare & interact hai agar to fir ye yahi ka variable lega aur agar nhi  hai to  block k bahar global dekhega
+    chuki is ques me block me a nhi hai to ye a ki value global se lega 
+
+}
+console.log("outside:",a);
+
+ab a 2 br print hoga a jo block k ander h uske liye dusara jo a bahar hai uske liye
+
+-----------------------------------------------------------------------------------------
+question-> why var leaks outside block but let doesn't?
+
+if(true){
+    var a = 1;
+    let b = 2;
+}
+consloe.log(a);//1 yaha pe a print ho raha bcz a var se bana chuki var block ko respect nhi karta hai to wo block k bahar use kiya ja sakta hai isiliye a consloe kara liye 
+consloe.log(b);//X ReferenceError///wahi let block ki respect karta hai to ise bloack k bahar nhi paya ja sakta hai
+
+-----------------------------------------------------------------------------------------
+why const allows changing object properties.? home-work -object.frize
+
+const person = {name: "Shrey"};
+person.name = "pandey";// ✅allowed
+person = {};//X not allowed
+
+const kahta hai ki value ko aap update kar sakte ho pr aap value ko = karke change nhi kr sakte ho matalab value ko reassignment nhi kr sakte 
+
+---------------------------------------part2---------------------------------------------
+                              DATA TYPES + TYPE SYSTEM
+-----------------------------------------------------------------------------------------
+data types ka matalab hai data ka type
+
+data 12 bhi ho sakta hai shrey bhi ho sakta hai true flase bhi ho sakta hai (){}[] ho sakta hai null ho skata hai undefined NaN  ho sakta hai symbol ho skat ahai
+
+12 shrey true false []{}() null undefined NaN symbol bigInt
+
+
+ye sare data 2 part me difine kar sakte hai 
+1.)primitives->aisi saare value jinko copy krne pe tumko real copy mil jaye 
+    string ,number , boolean, null , undefined , symbol , bigInt
+
+    let a = 12;
+    let b = a;
+    a = a + 2;
+
+string->  '' -> single quotes 
+          "" -> double quotes
+          `` -> backticks
+          me rap data use hi hum string karte hai 
+
+number-> 12 -> integer
+         12.3 ->number hi likh rahe ho 
+
+boolean -> true and false 
+
+        let a = true;
+        let a = false;
+
+null ->null ka matalab hai aapne jaan boojh kr koi value nhi di
+
+let selectedstudents = null; jb aap student select kr loge to usko null se replace kr doge
+
+undefined aapko milte hai js ka bowser aapako deta hai null aap dete ho
+undefined -> undefined ka matalab ki aapne ek variable banaya aur use value nhi di to jo value by default mili wo hai undefined
+
+let a; 
+
+
+symbol->unique immutable value 
+future mein hum koi libraries use karenge ab is case mein un libraries mein kai baar kuchh  fields hoti hai jinse similar hum bhi bana dete hai aur galti se humaari banai hui fields us library ki original fields ko change kr deta hai 
+
+let shreyjs = {
+    uid: 12; yaha pe  12 overright kr jayega aur iski value 1 ho jayegi
+    model: "harsh";
+
+
+}
+//shreyjs.uid = 1;
+let u3 = symbol("vid");
+obj[u3] = "001";
+
+let u1 = symbol("uid");
+let u2 = symbol("uid");
+
+u1 === u2
+
+
+bigInt ->
+let a = number.MAX_SAFE_INTEGER
+
+let a = 9007199254740991n;
+
+a+ 3n;
+a+ 2n;
+a+ 1n;
+
+
+
+2.)Reference-> inko copy karne pe real copy nhi milta hai but aapko ek Reference paas ho jata hai parent ka 
+(){}[]
+
+let a = [1,2,3];
+let b = a;
+b.pop();
+
+let a ={
+    name: "shrey",
+};
+let b = a;
+b.name = "shreya";
+
+-----------------------------------------------------------------------------------------
+Dynamic typing -> js mein static typing nhi hai and yaha pr hai Dynamic typing jiska matalab hai aap data ko change kr sakte ho kyuki yaha pr dynamic data types hai 
+
+let a = 12;
+a = true;
+a = "harsh"
+a =[]
+a =null;
+a = undefined;
+-----------------------------------------------------------------------------------------
+typeof quirks(e.g typeof null === 'object')
+
+typeof 12 - number
+
+typeof "shrey"- string
+
+
+typeof null - object
+typeof NaN -number
+
+NaN === NaN
+
+.1 + .4 - 0.5
+
+.1 + .2 -0.300000000000000000004
+
+[]+[] - ''
+
+1 + "1" - 11
+
+1 == "1" - true
+
+1 === "1" -false
+
+-----------------------------------------------------------------------------------------
+type coercion ( == vs === )
+concept jisme aapka ek type automatically convert ho jayega 
+
+"5" + 1 - 51 , concatenation
+
+"5" - 1 - 4
+
+-----------------------------------------------------------------------------------------
+truthy vs falsy values
+
+if(12){
+
+}
+
+0 false "" null undefined NaN document.all  -> ye saari false hai 
+
+baki sb truthy value hold krti hai 
+
+!!0 -> lagane pe uska true and false nuture pta chahta hai  
+
+-----------------------------------------------------------------------------------------
+predict the result: true + false, null + 1, 5 + "5" , !!undefined
+
+ true + false - 1 + 0 -> 1
+
+ null + 1 - 0 + 1 -> 1
+
+ 5 + "5" -> 55 bcz concatenation
+
+ !!undefined -> false
+
+-----------------------------------------------------------------------------------------why NaN is a number. -> hota ek number hi pr ye  failed  number opretion hota hai isiliye typeof number hi aata hai 
+
+typeof NaN is number
+
+typeof NaN === 'number' //true  agar 2* shrey ko aapko milega NaN
+
+-----------------------------------------------------------------------------------------
+
+undefined vs null
+
+let x;
+console.log(x); ///undefined 
+let y = null;
+console.log(y); //null
+
+->jb aap koi variable lete ho to js use bydeflaut undefined value pravide kr deta hai
+jaise hr programming language me gaervas value assenn hoti hai usi tarah js me undefined hota hai
+
+->null aap khud dete ho 
+ek atm machine ko pahle se pta nhi hota user k baare me jb user card inject karta hai to machine pta chalta hai ki user kaun hai aise jagah pe yaha pta hai ki koi value aayegi lekin aapko nhi pta to waha pe null de dete hai 
+
+ex - aap apna insta account login karne walle ho to kya hai uske front page uske frount page aapse username aur password magata hai 
+-----------------------------------------------------------------------------------------
+common confusions?
+
+"5" + 1  -> 51
+"5"-1 -> 4
+
++ me number change hota hai string me
+jb bhi aap k paas string hoti hai aur + opreter ka user karte ho to + add karne ka bhi kaam kar sakta hai aur concatenation bhi kar sakta hai aur iski pratmita ho hai  ki concatenation kare pahle
+
++  k alawa koi dusra opreter hai to wo string ko number me change kr deta hai
+
+
+-------------------------------------part3-----------------------------------------------
+                                   OPERATORS
+-----------------------------------------------------------------------------------------
+arithmetic , comparison , logical , assignment , unary , ternary
+
++ - * / % **
+= == ===
+< > <= >= ! != !== !!
+&& ||
+?:
+
+                            arithmetic -> + - * / % **
+                            ---------------------------
+
+                                + opreter-> add + concatenation karta hai
+
+1 + 2 = 3 // addition hota hai number k bich me 
+"sh" + "rey" = 'shrey' // jb bhi string dikhti hai to wo concatenation krne prayas karta hai 
+
+'shrey' + 1 = 'shrey1' aayega 
+
+
+
+                                - opreter-> ghtata hai
+
+5 - 1 = 4
+
+'6' - 2 = 4 ye sirf - krta hai isme koi concatenation jaisi chiz nhi hoti hai isme hamesha string number change hota hai
+
+                                * opreter-> guda krta hai
+
+ 2 * 4 = 8
+
+                                 / opreter -> bhaag deta hai
+ 
+20 / 5 = 4
+
+                                % opreter-> reminder deta hai
+
+20 % 5 = 0
+
+21 % 5 = 1
+
+                                ** opreter -> square deta (power hota)
+
+2 ** 3 = 8
+
+
+                             comparison -> == ===
+                                           != !==
+                                           >= <=
+                                           <
+                                           >
+                     comparison ka matalab huaa L.H.S= R.H.S
+                            ---------------------------
+
+
+== -> ye sirf value cheak krta hai type ko cheak nhi karta hai isi wajah se isme problem hoti hai aur isichiz ko fix krta hai === 
+ 12 == 13 -> false
+ 12 == "12" -> true joki wrong hai
+
+
+=== -> ye value aur type dono ko cheak krta hai 
+
+12 === "12" -> false
+
+
+!= -> barabar nhi hai kya isme type cheack nhi krta  matalab not strict  comparison
+
+12 != 13 - true
+'shrey' != 'shreya' - true
+
+!== -> barabar nhi hain ,,strict  comparison
+
+12 !== "12" -true
+
+>= 
+23>= 12
+
+<=
+22<=22
+<
+12<123 - true
+>
+122>12 - true
+
+                             assignment -> =
+                                           +=
+                                           -=
+                                           *=
+                                           /=
+                                           %=
+= -> aap kisi value ko save karna chahte ho kisi variable me to waha pe assignment OPERATORS use hota hai 
+
+a = 10;
+
++= ka matalab hota hai ki value ko update karo aur fir usi variable me save karo
+
+a = 10;
+a+=3; //a = 13;
+
+-= ka matalab hota hai ki value ko reduse kro aur fir use usi variable me save karo
+a-=11 // a = 2;
+
+*= ka matalab huaa ki guda kr do aur fir usi variable me save kr do
+a = 10 ;
+a*=2 // a = 20;
+
+/= ka matalab huaa bhaag do aur fir usi me save kr do
+
+a=10;
+a/=2 //a = 5;
+
+%= ka matalab ki variable ko devide kro fir usi variable me save kar do
+a = 10 ;
+a %= 3 ;//a = 1;
+
+
+
+
+                             logical -> && || !
+                             -------------------
+
+&& -> do condition  L.H.S and R.H.S dono true hona chahiye to iska ans true aayega 
+|| -> iska matalab hota hai dono me se koi ek bhi sahi hai to final ans true aayega
+
+
+and(&&)
+
+true && true = true      |   1 X 1 = 1
+false && true = false    |   1 X 0 = 0
+true && false = false    |   0 X 1 = 0
+false && false = false   |   0 X 0 = 0
+                         |
+or(||)                   |
+                         |
+true || false = true     |   1 + 1 = 1
+true || true = true      |   0 + 1 = 1
+false || true = true     |   0 + 1 = 1
+false || false = false   |   0 + 0 = 0
+
+! -> ulta 
+                         |
+true - false             | 1 -> 0
+false - true             | 0 -> 1aa
+
+
+
+12>13->false && 11<13 -> true 
+
+false true = false
+
+12>13->false || 11<13 -> true
+
+false true = true
+
+!!12
+
+                            unary opreter -> + - ! typeof ++ --
+                            ------------------------------------
+
+jo single value pe apply ho 
+
++"5" -> agar koi string aur wo number me convert ho sakti  hai to uske aage + lga deta wo convert ho jayegi number me
++"shrey" -> jo number nhi convert ho sakta hai to wo NaN me convert hoga
+
+agr kisi ko negative banana hai to uske aage - lga do 
+
+5 => -5
+
+!12 karne se uska enverted type dekh paoge aur !! aage lagne se uska real type dekh paoge
+
+typeof 12 -> typeof k baad jo bhi likhoge wo uska type bata deta hai
+
+++ -> value ko badata hai 
+
+-- -> value ko ghatata hai 
+
+let a = 12;
+ ++ a  // 13  //preincriment
+
+
+let b = 23;
+b++;// 23  // postincriment
+hai pr aage b aane pe uski value 24  rahegi 23 sirf likha hai pr value wahi pe bad gayi hai
+
+
+let a = 2;
+
+a++ + a = 2 + 3 = 5
+
+let  a = 3;
+--a // 2
+
+a--//3 abhi to purane value likhenge pr iske baad jo a aayega usme ghati value likhi jayegi
+
+
+                            ternary opreter -> ?:
+                            ----------------------
+
+condition ? true hui ka code : false hui ka code 
+
+12>13 ? console.log("true") : console.log("false");
+false ? console.log("true") : console.log("false");
+: k baad wala part chalega 
+
+ans - false milega
+
+typeof 12 ;->number 
+typeof null; -> object X
+typeof [];-> object X 
+typeof function(){
+
+}-> function 
+
+typeof NaN -> number
+
+let a = [];
+a instanceof Array -> true
+
+instanceof ka matalab pidi dar pidi /wansaj hai 
+
+variable instanceof ______ part hai 
+
+note-> instanceof refrens value k sath use hota hai 
+       typeof primitives value k sath use hota hai 
+
+
+
+let x = 10;
+let y = 20;
+if(x > 5 && y < 25){
+    consle.log("A"); //A
+} else {
+    console.log("B");
+}
+
+Ans - A
+
+--------------------------------------------------------
+
+let isAdmin = true;
+let isLoggeIn = false;
+
+if (isAdmin || isLoggeIn){
+    console.log("Access granted");
+}
+else{
+    console.log("Access denied");
+}
+
+ans - true
+
+--------------------------------------------------------
+
+let temp = 35;
+if (!(temp<30)){
+    console.log("Hot");
+}else{
+     console.log("Pleasant");
+}
+ans - hot
+--------------------------------------------------------
+let a = 0;
+if (a){
+    console.log("Truthy");
+} else {
+    console.log("Falsy");
+}
+ans - falsy
+--------------------------------------------------------
+let score = 78;//25rakh k batao kya hoga 
+
+let grade = score >=90? "A" : score >=75? "B" : score >= 60 ? "C" : "fail";
+
+ans - B
+--------------------------------------------------------
+let point = 120; 20 rakha batao
+
+let status = points > 100 ? "Gold" : points > 50? "silver" : "Bronze";
+console.log(status);
+
+ans - gold
+--------------------------------------------------------
+
+let loggeIn = true;
+let hasToken = false;
+
+let access = loggeIn && hasToken ? "Allow" : "Deny";
+
+console.log(access);
+
+ans - deny
+
+--------------------------------------------------------
+let a = 5;
+a++;
+console.log(a);
+
+ans - 6
+
+--------------------------------------------------------
+let b = 7;
+++b;
+console.log(b);
+
+ans- 8
+
+--------------------------------------------------------
+
+let x = 3;
+let y = x++;
+console.log(x , y);
+
+ans - x-4, y-3
+--------------------------------------------------------
+let p = 4;
+let q = ++p;
+console.log(p,q);
+
+ans - p-5, q-5
+
+--------------------------------------------------------
+let m = 10;
+console.log(m--); //10
+console.log(m); // 9
+--------------------------------------------------------
+let n = 5;
+let result = n++ + ++n;///5+7
+console.log(result); //12
+--------------------------------------------------------
+let likes = 100;
+
+function likePost(){
+    return ++likes;
+}
+
+console.log(likePost());//101
+console.log(likes); //101
+
+--------------------------------------------------------
+let count = 5;
+
+if(count-- ===5){
+    console.log("Matched"); //ans
+} else {
+    console.log("Not matched");
+}
+
+ans - matched
+
+--------------------------------------------------------
+!!--> value for truthiness
+
+!! "" //false
+!!"hello" //true
+!!0 //false
+!!1 // true
+--------------------------------------------------------
+pre/post increment
+
+let i = 1
+console.log(++i);//2
+console.log(i++); //2 (but i is now 3)
+
+----------------------------------------part4--------------------------------------------
+                                    CONSTROL FLOW
+-----------------------------------------------------------------------------------------
+if else else-if
+switch case
+early return pattern 
+
+if(condition -> t || f)//jb condition true false me nhi hota hai to waha pe truthy and falsy value rakhi jati hai 
+
+if(){
+
+}
+else{
+
+}
+
+if(loggeIn && admin){
+
+}
+else if(loggeIn){
+
+}
+else{
+
+}
+
+-----------------------------------------------------------------------------------------
+switch case
+
+switch(val=>3){
+    case 1:
+        break;
+    case 2:
+        break;   
+    case 3:
+        console.log("heyhey")
+        break;
+    default: 
+}
+ 
+-----------------------------------------------------------------------------------------
+early return pattern
+
+function getVal(val){
+    if(val>75) return 'A';
+    else if(var>50) return 'B';
+    else if(var>25) return 'C';
+    else return 'D';
+}
+
+console.log(getVal(89));
+
+-----------------------------------------------------------------------------------------
+Write a function getGrade(score) that:
+* takes a student's marks (0 to 100)
+* returns the grade based on this logic:
+90-100 A+
+80-89 A 
+70-79 B 
+60-69 C 
+33-59 D 
+0-32 fail 
+Anything else   Invalid marks X
+
+function getGrade(score){
+    if(socre>=90 && score<=100){
+        return "A";
+    }
+    else if(score >= 80 && score <= 89){
+        return "B";
+    }
+      else if(score >= 70 && score <= 79){
+        return "C";
+    }
+      else if(score >= 60 && score <= 69){
+        return "D";
+    }
+      else if(score >= 50 && score <= 59){
+        return "E";
+    }
+      else if(score >= 33 && score <= 49){
+        return "fail";
+    }
+    else{
+        return "Invalid marks X";
+    }
+
+}
+
+
+function getGrade(score){
+    if(socre>=90 && score<=100) return "A";
+    
+    if(score >= 80 && score <= 89) return "B";
+    
+    if(score >= 70 && score <= 79) return "C";
+    
+    if(score >= 60 && score <= 69) return "D";
+    
+    if(score >= 50 && score <= 59) return "E";
+    
+    if(score >= 33 && score <= 49) return "fail";
+    
+    return "Invalid marks X";
+
+    
+
+}
+
+console.log(getGrade(78));//ans -C 
+
+
+
+-----------------------------------------------------------------------------------------
+Rock-paper-scissors logic
+
+function rps(user, computer){
+    if(user === "rock" && computer === "scissor") return "user";
+
+    if(user === "scissor" && computer === "rock") return "computer";
+
+    if(user === "paper" && computer === "scissor") return "computer";
+
+    if(user === "scissor" && computer === "paper") return "user";
+
+    if(user === "rock" && computer === "paper") return "computer";
+
+    if(user === "paper" && computer === "rock") return "user";
+    
+}
+rps("rock", "scissor");
+
+function rps(user , computer){
+    if(user === computer) return "draw";
+    if (user ==="rock" && computer ==="scissor") return "user";
+    if (user ==="scissor" && computer ==="paper") return "user";
+    if (user ==="paper" && computer ==="rock") return "user";
+
+    return "computer";
+}
+
+console.log(rps("rock","rock"));
+-----------------------------------------------------------------------------------------
+fallthrough in switch-case
+
+let x = 2;
+switch (x){
+    case 2:
+        console.log("Two");
+    case 3:
+        console.log("Three");
+}
+
+//output: two, three (bug if break is missing)
+
+-----------------------------------------------------------------------------------------
+
+loop-> kuchh bhi repeat krne ko loop kahte hai 
+ - for 
+ - while
+ -do-while
+ -forin 
+ -forof
+ -foreach
+
+//* kaha se jaana hai -> kaha tak jaana hai -> kaise jaana hai
+ for --aisi koi sachuation jana aapko pta hai start point and ending point aur kaise jaan hai  jb ye teeno chize pta hai to for loop chlega 
+1 - 50;
+
+
+//* kaha se jana hai -> kab rukna hai -> kaise jana hai 
+ while -- start point pta hai kaha tk jana hai pr kaise jana hai na pta ho 
+ ex - 1 se start kro tb tk count krna jb tk mai hello na bol du 
+
+* jb kb rukega ki garenty nhi hoti tb while loop chalega 
+
+1 - 40 -> for
+20 - 30 -> for
+hello na aa jaye -> while
+us ped pe rukna jo laal color ka ped ho -> while 
+bhaalu miley jb jiske upar hirad baitha hai -> while
+tb ruk jana jb gf mil jaye -> while 
+
+
+
+
+
+
+1 2 3 4 5 6 7 8 9 
+1 1 1 1 1 1 1 1 1 
+shrey shrey shrey shrey shrey 
+shrey yash shrey yash shrey yash 
+
+-----------------------------------------------------------------------------------------
+for -
+
+//1-100
+console.log(1)
+console.log(2)
+console.log(3)
+.
+.
+.
+.
+.
+console.log(100)
+
+
+for(start;end;change){
+
+}
+for(let i=1; i<101; i++){
+    console.log("huihui");
+}
+for(let i=1; i<101; i++){
+    console.log("i");
+}
+for(let i=1; i<101; i++){
+    console.log(i);
+}
+-----------------------------------------------------------------------------------------
+while -> condition false hone ki garenty na ho
+
+start
+while(end){
+    //code
+    change
+}
+
+let i = 1;
+while(i<=32){
+    //code
+    console.log(i);
+    i++;
+}
+
+----------------------------------------------------------------------------------------
+do-while -> ek baar jarur chalega
+
+start
+do{
+
+}
+while(end)
+
+let i = 1;
+do{
+    console.log(i);
+    i++;
+}
+while(i<20);
+
+let i = 12;
+do{
+    console.log(i);
+    i++;
+}
+while(i<2);
+
+----------------------------------------------------------------------------------------
+break -> code ko rokta hai break k baad ka code nhi chalega 
+continue -> line ko skip krta hai continue k upr ki line chalegi aur niche ki bhi chalegi pr wo partycular line run nhi karegi wo skip ho jayegi
+
+for(let i = 1; i<201; i++){
+    console.log(i);
+    if(i === 32){
+        break;
+    }
+}
+
+
+for(let i = 1; i<201; i++){
+   
+    if(i === 32){
+        continue;
+    }
+     console.log(i);
+}
+
+----------------------------------------------------------------------------------------
+Q.1-> print number from 1 to 10 using a for loop.
+
+for(let i=1; i<=10; i++){
+    console.log(i);
+}
+
+Q.2-> print numbers from 10 to 1 using while loop.
+
+let i =  10;
+while(i>=1){
+    console.log(i);
+    i--;
+}
+
+Q.3-> print even numbers from 1 to 20 using a for loop.
+
+for(let i=1; i<=20; i++){
+    if(i%2 === 0){
+           console.log(i);
+    }
+ 
+}
+
+Q.4-> print odd numbers from 1 to 15 using a while loop.
+ 
+let i =1;
+while(i<=15){
+    if(i%===1){
+        console.log(i);
+    }
+    i++;
+}
+
+Q.5-> print the multiplication table of 5 (i.e, 5 x 1 = 5 ... 5 x 10 = 50)
+
+for(let i=5; i<=50; i=i+5){
+    console.log(i);
+}
+
+for(let i =1; i<=50; i++){
+    if(i%5 === 0){
+        console.log(i);
+    }
+}
+
+for(let i=1; i<=10; i++){
+    console.log(`5 * ${i} = ${5*i}`);
+}
+
+Q.6 -> find the sum of numbers from 1 to 100 using a loop.
+
+let sum = 0;
+for(let i=1; i<101; i++){
+    sum = sum + something;
+}
+
+let sum = 0;
+for(let i=1; i<101; i++){
+    sum = sum + i;
+    
+}console.log(sum);
+
+Q.7-> print all numbers between 1 to 50 that are divisible by 3.
+
+for(let i = 1; i<51 ; i++){
+    if(i%3 === 0){
+        console.log(i);
+    }
+}
+
+Q.8-> Ask the user for a number and print whether each number from 1 to that number is even or odd.
+(e.g., "1 is odd", "2 is even", ....)
+
+let val = prompt("give me a number");
+for(let i = 1 ; i<=val ; i++)
+{
+    if(i%2===0){
+        consloe.log(`${i} is even`);
+    }
+    else{
+        consloe.log(`${i} is odd`);
+    }
+}
+
+
+Q.9-> Count how many numbers between 1 to 100 are divisible by both 3 and 5.
+
+
+for(let i = 1; i<101; i++){
+    if(i%3===0 && i%5===0){
+        console.log(i);
+    }
+}
+
+Q.1-> stop at first multiple of 7
+white a loop from 1 to 100 that :
+*print each number
+*stops completely when it finds the first number divisible by 7
+
+for(let i =1 ; i<=100 ; i++){
+    console.log(i);//2
+    if(i%7===0){
+        break;
+    }
+    console.log(i);//1
+}
+
+Q.2-> skip multiples of 3
+write a loop from 1 to 20 that :
+* skips number divisible by 3
+*prints all others
+
+use continue
+
+expected output:
+1 2 4 5 7 8 10 11....(no 3,6 ,9 etc.)
+
+for(let i=1; i<21; i++){
+    if(i%3 ===0) continue;
+    console.log(i);
+}
+
+
+Q.3-> print first 5 odd numbers only
+
+white a loop from 1 to 100 that:
+* prints only 5 odd numbers
+* then stops the loop
+use both if , continue, and a counter + break
+expected output:
+1 3 5 7 9 
+
+let count = 0;
+for(let i = 1; i<100; i++){
+    if(i%2 === 1){
+        count++;
+        console.log(i);
+    }
+    if(count ===5){
+        break;
+    }
+}
+
+//codegpt->i am complete beginner in js and i prefer hinglish, give me some questionto solve around loop.questions which are ultimate beginner friendly
+
+//i solved first one,tell me about the second one
+
+------------------------------------part5-----------------------------------------------
+                                   FUNCTION
+----------------------------------------------------------------------------------------
+function declarations, expressions,and arrow functions
+parameters vs arguments
+default,rest,and spread parameters
+return values and early returns
+first-class functions(assign to variable, pass as argruments, return from other functions)
+higher-order functions
+pure vs impure functions
+closures and lexical scoping
+iife(immediately invoked fuction expressions)
+hoisting differences between declaration and expressions
+
+----------------------------------------------------------------------------------------
+what why how 
+what function -
+
+agar code likh diya to wo turant chal jaata hai aur hum aisa nhi chahte hai humchahte hai ki jb jarurat ho tabhi chale to uske liye function banate hai 
+aap function ko jitni baar chhte ho chala sakte ho 
+console.log("hey");
+console.log("hey");
+console.log("hey");
+console.log("hey");
+console.log("hey");
+console.log("hey");
+console.log("hey");
+
+function dance(){
+    console.log("hey");
+    console.log("hey");
+    console.log("hey");
+    console.log("hey");
+    console.log("hey");
+    console.log("hey");
+    console.log("hey");
+}
+
+dance();
+dance();
+dance();
+
+----------------------------------------------------------------------------------------
+function shrey(){
+    console.log("happy new year");
+}
+
+shrey();
+--------------------------
+let fnc = function(){
+
+}
+
+fnc();
+--------------------------
+function declarations->
+
+function abcd(){
+
+}
+
+--------------------------
+function expressions
+let fnc = function(){
+
+}
+--------------------------
+fat arrow fnc
+let fnc = ()=>{
+    console.log("hey hey")
+}
+
+fnc();
+
+----------------------------------------------------------------------------------------
+parameters vs arguments
+parameters-> jb aap function ka naam likhte ho aur uske braket me kuchh accept karte ho use parameter kahte hai 
+
+argruments->call krne pe jo value aap braket ko dete ho argruments kahalata hai
+
+function dance(v1){
+    console.log(`${v1} naach raha hai`);
+}
+
+dance("ghoda");
+dance("hirad");
+dance("cheel");
+dance("lakadbaggha");
+
+---------------------------------------------
+function add(v1,v2){
+    console.log(v1 + v2);
+}
+add(1,2);
+add(11,22);
+add(111,222);
+----------------------------------------------------------------------------------------
+default parameter
+------------------
+
+function add(v1 =0 , v2 =0){
+    console.log(v1 , v2);// undefined undefined //v1+v2->undefined+undefined-NaN
+                        // 1 undefined
+}
+add();
+
+rest parameter
+----------------- -> jab argruments kai saare ho to humein utne hi parameter banne padege,,isse bachne k liye ,hum rest ka use karte hai ...agar ...function ke parameter space mein lage to wo rest opreter hai//aage padnge agar wo array and objects mein lage to wo spread opreter hai
+
+function abcd(...val){
+    console.log(vaal);
+
+}
+
+abcd(1,2,3,4,5,6,7,8,9,10);
+
+function abcd(a,b,c...val){
+    console.log(a,b,c,vaal);
+
+}
+
+abcd(1,2,3,4,5,6,7,8,9,10);
+
+
+----------------------------------------------------------------------------------------
+return values and early returns
+-------------------------------
+return matalab jaha se aaaya hai wahi daal do
+
+function abcd(val){
+    return 12 +v;
+}
+let val = abcd(23);
+console.log(val);
+----------------------------------------------------------------------------------------
+
+first-class functions(assign to variable, pass as argruments, return from other functions)
+
+--------------------------------->first-class functions ->function ko values ki tarah treat kr sakte hai 
+
+let abcd = function(){
+
+}
+
+let abcd = function(val){
+    var();
+}
+abcd(function(){//isme functionka name nhi de sakte hai
+    console.log("hey");
+});
+
+----------------------------------------------------------------------------------------
+higher-order functions
+------------------------> aise fncs jo ki return kare fuction ya fir accept kare functionapne parameter me
+
+function abcd(var){
+                    ///ye higher-order-function hai jo kyuki functionas a parameterle raha hai
+}
+abcd(function(){
+
+});
+
+function abcd(){
+    return function(){
+      console.log("shrey");               //ab bhi ye h-o-f hai bcz returnkr raha hai function
+    }
+}
+
+abcd()();
+
+----------------------------------------------------------------------------------------
+pure vs impure functions 
+
+aisa fnc jo ki baahar ki value ko  na badale wo hai pure fnc
+
+let a = 12;
+function abcd(){
+    console.log("hehehe") //pure function hai
+}
+
+function hui(){
+    a++;        //impure fuction hai
+}
+
+aisa fnc jo ki baahar ki value ko badal de wo hai impure functions hai
+
+----------------------------------------------------------------------------------------
+closures -> ek fnc jo return kare ek aur function aur return hone wala function humesha use karega karega parent fnc ka koi variable
+
+function abcd(){
+    let a = 12;
+    return function(){
+        console.log(a);
+    }
+}
+
+----------------------------------------------------------------------------------------
+lexical scoping -> pysical position scope kya unka 
+
+functionabcd(){
+    let a = 12;
+    function defg(){
+        let b = 13;
+        function ghij(){
+            let c = 14;
+        }
+    }
+}
+
+----------------------------------------------------------------------------------------
+
+iife(immediately invoked fuction expressions)->
+
+
+(function(){
+    console.log("heyhey");
+})();
+
+----------------------------------------------------------------------------------------
+hoisting differences between declaration and expressions
+abcd();
+
+
+
+
+function abcd(){
+    console.log("huihui");
+}
+
+function declaration me hoisting kaam karti hai pr agr aap isi function
+
+function expressions bana doge to ye nhi chalega aayegi error
+
+abcd();
+
+
+
+                                //ye nhi chalega 
+let abcd()=function(){
+    console.log("huihui");
+}
+
+----------------------------------------------------------------------------------------
+Q.1-> what's the difference between function declaration and expressions in terms of hoisting?
+
+ans
+function declaration->hoist hote hai 
+function expressions-> hoist nhi hote hai
+
+abcd();
+
+
+function abcd(){     ///chal jayega bcz function declaration hai ye aur ye hoist ho sakta hai
+
+}
+
+
+aabcd();
+
+let abcd = function(){    //ye error de dega bcz ye expressions function hai aur ye hoist nhi hota hai
+
+}
+
+
+Q.2->
+greet();
+
+function greet(){
+    console.log("Hello!");
+}
+
+ye chalega aur isme ans hello! dekhne ko milega ye chalega kyu kyuki ye function declaration hai aur ye hoist ho sakta hai
+
+
+Q.3->change arrow function->
+function multiply(a,b){
+    return a*b;
+}
+
+let multiple=(a,b)=>{
+    return a*b;
+};
+
+Q.4->
+identify karo ki parameter aur augrument kya hai 
+function welcome(name){
+    console.log(name);
+}
+
+welcome("Harsh");
+
+ans - > Harsh augrumenthai
+        name parameter
+
+
+
+Q.5->
+function demo(a ,b , c){}
+demo(1,2);
+
+ans- 3 parameter
+    2 argruments hai 
+    a=1
+    b=2
+    aud c = undefined hoga 
+
+
+
+
+Q.6->
+
+function sayHi(name = "Guest"){
+    console.log("Hi", name);
+}
+
+sayHi();
+
+ans = (Hi Guest)
+
+
+Q.7->what does the ... opretermean in parameter?
+
+ans->
+
+function abcd(a,b,c...val){
+    console.log(a,b,cval);
+
+}
+
+abcd(1,2,3,4,6)
+
+Q.8->
+Use rest parameter to accept any number of scores and return the total.
+
+function abcd(..scores)P{
+    let total = 0;
+    scores.forEach(function(val){
+        total = total + val;
+    })
+    return total;
+}
+
+console.log(abcd(10,12,14,18));
+
+ans - 54;
+
+
+Q.9->
+
+functionfix karo by arly return
+
+function checkAge(age){
+    if(age < 18){
+        console.log("Too young");
+    }else{
+        console.log("Allowed");
+    }
+}
+------------------------------------
+function checkAge(age){
+    if (age < 18) return "Too young";
+    return "Allowed";
+}
+
+console.log(checkAge(23));
+
+
+Q.10->function kya return karega
+
+function f(){
+    return;
+}
+
+console.log(f());
+
+
+Q.11->What does it mean when we say"function are first-class citizens"?
+
+ans->aapka function variable ki tarah treat ho sakta hai aap unhe function me paas kr sakte ho aap unko same value ki tarah treat kr sakte ho 
+
+Q.12-> can you assign a function to a variable and then call it?
+show how.
+
+ans- let a = function(){
+
+}
+
+a();
+
+Q.13->pass a function into another function and execute it iunside.
+
+function abcd(val){
+    val();
+}
+abcd(function(){
+    console.log("hey");
+})
+
+Q.14-> What is a higher-order function?
+
+ans-> ek aisa function jo return kare ek function ya fir accept kare ek function
+ye sath me bhi ho skati hai aur alag alag bhi ho sakti hai
+
+function abcd(){
+    return function(){
+        
+    }
+}
+----------------------------------
+function abcd(val){
+    val();
+}
+abcd(function(){
+
+})
+
+Q.15->identify karna hai higher oder function akuns hai 
+
+[1,2,3].map(function(x){
+    return x*2;
+});
+
+ans-> map higher oder function hai bcz ye function accept raha hai
+
+Q.16-> pure function ya nhi 
+
+let total = 0;
+function addToTotal(num){
+    total += num;
+}
+
+ans- impure function bcz bahar ki variable ki value ko change kr raha hai
+
+
+Q.17->Convert the above function into a pure function.
+
+let total = 0;
+function addToTotal(num){
+    let newtotal = total;
+    newtotal += num;
+}
+
+abb ye pure function hai bcz ander ki chiz change hone pe bahar k variable me koi pariwartan nhio ho raha 
+
+Q.18->What is a closure? when is it created?
+
+function abcd(){
+    let val = 0;
+    return function(){
+        console.log(val);
+    };
+}
+ans- jb fuction return kr raha ho ek function and ander wala function ka variable use kr raha ho bahar wale function k variable ki value ko 
+
+
+Q.19-> 
+
+function outer(){
+    let count = 0;
+    return function(){
+        count++;
+        console.log(count);
+    };
+}
+
+const counter = outer();
+counter();
+counter();
+
+--------------------------------------------
+Convert this normal function into an iife
+
+(function init(){
+    console.log("initialized");
+})();
+
+ek normal function ko chhote me daal k call kr do 
+
+-----------------------------------------------------
+what is the use of IIFE ? name one real-world use case.
+
+
+let shery = (function(){
+    let score = 0;//you can not use this value bcz this pravite variable
+    return{
+        getScore: function(){
+            console.log(score);
+        };
+        setScore: function(val){
+            score = val;
+        };
+    }
+    
+
+})();
+
+shrey.getScore();
+shery.getScore();//undefined//20put kar do and fir se chala getScore ko 
+
+------------------------------------------------------------------
+What will be the output here and why?
+
+greet();
+
+var greet = function(){
+    console.log("Hi!");
+};
+
+yaha pe hoisting ho rahi hai aur ye expressions function hone karan isme error aayega 
+
+---------------------------------------------------------------------
+
+greet();
+
+function greet(){
+    console.log("Hi!");
+}
+
+yaha pe bhi hoisting ho rahi hai pr ye function declaration hai isiliye yaha pe hoisting ho jati hai 
+
+---------------------------------------------------------------------
+White a BMI calculator
+
+function bmi(weight,height){
+    return weight/(height*height); //weight-kg me hoga//height-meter me
+}
+
+console.log(bmi(69,1.7).toFixed(2));
+
+---------------------------------------------------------------------
+Create a reusable discount calculator(HOF)
+
+function discountCalculator(discount){
+    return function(price){
+        return price - price * (discount/100);
+    }
+}
+
+let discounter = discountCalculator(10);
+
+console.log(discounter(200));
+
+------------------------------------------------------------------------
+Build a counter using closure-
+
+function counter(){
+    let count = 0;
+    return function(){
+        count++;
+        return count;
+    }
+}
+
+let c = counter();
+console.log(c());
+console.log(c());
+console.log(c());
+console.log(c());
+
+let d = counter();
+console.log(d());
+console.log(d());
+console.log(d());
+console.log(c());
+
+------------------------------------------------------------------------
+Create a pure function to transform value
+
+function double(val){
+    return val*2;
+}
+console.log(double(5));
+------------------------------------------------------------------------
+Use IIFE to isolate variables
+
+(function(){
+    const password ="secret password";
+    console.log(password);
+})();
+
+console.log(password); //error bahar use nhi ho sakte ahai
+----------------------------------------------------------------------------------------
+arrow vs regular function: this context.
+
+purane js me function keyword exist karata hai aur new js me fat-arrow-function exist karta hai 
+now 
+kab kaunsa use kare-->this
+
+jb bhi aap function bante ho fat-arrow-function use kar sakte ho  sivay ek jagah k object k ander jb bhi ek key jiski value function hogi waha pe hum fat-arrow-function use nhi karege agar hum yaha pe fat-arrow-function ko use karenge hto this keyword value ko luz kr dega 
+
+const obj = {
+    value: 42;
+    regular: function (){
+        return this.value;
+    },
+    arrow: () => this.value
+};
+
+---------------------------------------------------------------
+function hoisting and TDZ ->
+
+greet();
+function greet(){
+    ✅work
+}
+
+greet();        /////////X error
+const greet = () => {};
+
+aisa isliye hota hai ki jb aap var let ya const ka use karte ho to waha pe hoisting paraform hoti hai agar var ka use kiye ho to undefined aati hai aur agar aap let const ka use karte ho to aapki value TDZ me hoti hai aur use aap tb tk use nhi kr sakte jb tk  aap uski value difine na kr do.
+
+# function keyword sath hoisting hoti aur aap ise call difine krne pahle 
+# agar aap var const let ka  use kroge u can not call the  function before creating it .
+
+function me hoisting hoti hai isiliye ise pahle use kr pa rahe hai  aur ye work kr pa raha hai 
+const me variable ko difine baad me kar rahe aur use pahle kr rahe to yah pe tdz hota isiliye de raha hai 
+
+----------------------------------------------------------------------------------------
+closure vs higher-oder-function
+
+higher-oder-function and closure dono function ko return karte hai 
+
+yadi ek function return kr raha hai function to jo bada wala function hai wo higher oder function hai 
+
+closure kafhi haad tak same hota hai ye bhi function return karta hai anter en dono me ye hai ki ye bahar wale function k variable ko ander wala function use karta hai  
+
+closure - function returning function but returning function will use some variable of parent function.
+
+-----------------------------------------part6------------------------------------------                                       ARRAY -[]
+----------------------------------------------------------------------------------------
+let mark1 = 1;
+let mark2 = 2;
+let mark3 = 3;
+let mark4 = 4;
+let mark5 = 5;
+
+es problem ko dur kr diya gaya 
+
+Array - koi value ko hold kr sakta hai
+
+
+#-->Create
+-------------
+
+
+let arr =[1,2,3,4,5]; ////yape value ki position k liye index hota jo 0 se start hota hai 
+
+
+#-->access kaise kare
+--------------------------
+                         - step - variablename likho 
+                         - [] lagao aur uske ander jisko nikalana uska index likho
+
+
+arr[0]; - 1
+arr[1]; - 2
+arr[2]; - 3
+arr[3]; - 4
+arr[4]; - 5
+
+agar aap aisi value jo aapki di gayi array me exist nhi krti  to aayega undefined
+
+ex arr[10] - undefined
+
+
+#-->modify array
+-------------------
+                 - array ko access kr lo ex->arr[2] 
+                - arr[2] ko = laga k change ka do 
+                ex= arr[2] = 12; ab ye value modify ho gayi hai 
+
+------------------------------------isi ek aur tarah se bana sakte hai
+
+let arr = new Array(); 
+
+
+----------------------------------------------------------------------------------------
+let arr = [1,2,3,4,5];
+
+Array methods: push - daal do ex= arr.push(700);
+                        //arr = [1,2,3,4,5,700]
+
+               pop - last se ek value hatao ex--arr.pop();
+                        //arr = [1,2,3,4,5]
+
+               shift - start se ek value hatao ex--arr.shift();
+                        //arr = [2,3,4,5]
+
+               unshift - start me ek value add krta hai ex-arr.unshift(0);
+                        //arr = [0,2,3,4,5]
+
+               splice - splice 2 value leta hai jisme(kaha se uthani h ,kitni uthani h) 
+                        ye bich se value hatata hai ex--arr.splice(2,1);
+                        //arr = [0,2,4,5]
+
+               slice - slice 2 value leta hai jisme(kaha se uthani h,kitni uthani h-1) 
+                       agar ki array se kuchh part aapko cut krna hai to aap kr sakte ho
+                       aur ise aapko new array me store krna hoga 
+                       aapka main array change nhi hoga 
+                       change kewal new wale me hota hai 
+                       ex--let arr = [1,2,3,4,5];
+                           let newarr = arr.slice(0,4);
+
+                        ans-  //arr = [1,2,3,4,5]
+                              //newarr = [1,2,3,4]
+
+
+               reverse - main array ko hi change kr deta hai
+                         array ko ulta kr deta hai ex--arr.reverse();
+                         //arr  = [5,4,3,2,1]
+
+
+
+                #* -> sort , foreach , map, filter, reduce ek function accept karta hai function me aapko ek value milti hai sort me 2 milti hai
+
+               sort - order banata element ya to asending ya desending order me aa jaye
+                      sort hamesha ek function store krta hai 
+                      ex--let arr = [11,51,4,15,21,17]
+                           let sr = arr.sort(function(a,b){
+                            return a-b;
+                           });
+
+
+                        #return me a-b likhne me accending order me store ho jayega 
+                        #return me b-a likhne me decending order me store ho jayega 
+
+               foreach- har ek liye function ko chalata hai 
+                        let arr = [11,62,3,4,25];
+                        arr.forEach(function(val){
+                            console.log(val); //val+5 isiko solve karta hai 
+                        });
+
+                        
+                        ek sath kai k sath kaam karta hai 
+
+
+               map 
+                    - map srf tab use karna hai jb aapko ek naya array banana hai      pichhle array k data k base par 
+                    ab usme utne hi array aayege jitne punare me hai 
+                    map dikhte hi sath man me ek blank array bana liya karo ab es function ka ander jo jo bhi return karega wo es array me dalte rahna 
+
+                    //jb bhi aapko aisa koi case dikh jaaye jaha par ek array se naya array banega and wo naya  array kuchh values ko rakhega tab map lagega
+                     
+
+                    let arr = [11, 62, 3, 4, 25];
+                    let newarr = arr.map(function(val){
+                        return 12; //agar return nhi karoge to undefined aayega utni baar jitna element hai
+                    });
+                    //newarr = [12,12,12,12,12]
+
+
+                    let arr = [11, 62 , 3 , 4 , 25];
+                    let newarr = arr.map(function(val){
+                            if(val > 10) return val;
+                    });
+
+                    //newarr = [11, 62, undefined, undefined , 25]
+
+               filter - purane array se kuchh member ko lata hai kuchh chhod deta hai
+                        ex-let arr = [1,2,3,4,5,6,7,8];
+                            let newarr = arr.filter(function(val){
+                               if(val > 4)return true/false;//true likhne pe value newarray me jayegi aur false karne pr nhi jayegi 
+                            });
+
+
+               reduce - ek array se ek value banana //ek bade array ko ek single value me change kr dena
+                                ex-let arr = [1,2,3,4,5];
+                                let ans = arr.reduce(function(accumulator , val){
+                                    return accumulator + val;
+                                },0);
+
+                                //ans = 21
+
+                                //accumulator ko humne difine kiya hai kaha pe? last me jaha , k 0 likha ye accumulator ki value hai ye yaha se start hoga aur accumulator value yaad rakhta hai return hone pe bhi aur val me array se value aati hai ek ek karke aur es tarah puri value jud jati hai
+                                value return hoke bhi accumulator me jati
+
+
+               find - pta kro ye ki nhi 
+                    accept function
+                    let arr = [1,2,3,4,5,6];
+                    let va = arr.find(function(val){
+                        return val ===1;
+                    });
+                    ------------------------------------
+                    let arr = [
+                        {id: 1, key: 1},
+                        {id: 2, key: 2},
+                        {id: 3, key: 1}
+                        ];
+                    let va = arr.find(function(val){
+                        return val.key ===1;
+                    });
+
+
+               some - koi bhi
+               true/false batata hai
+               jb array me ek specipic chiz ho ko true and false me pta karna hota hai 
+
+                     let arr = [10,30,32,90];
+                     let any = arr.some(function(val){
+                            return val>85;
+                     });
+
+
+               every(intro level) - sabhi k sabhi
+               some ulta hai
+               yaha pe sb k paas wo skils honi chahiye wali condition hai 
+
+                 let arr = [10,30,32,90];
+                     let eve = arr.every(function(val){
+                            return val>5;
+                     });
+
+
+
+
+let arr = [1,2,3,4,5];
+
+methods  kya -> kuchh ek function hai jo object k top pe lg raha hai 
+
+               .kuchhlikha()aur braket lga diya ye kya methode 
+               step.1-> .
+               step.2-> kuchh likho 
+               step.3-> braket laga do 
+               yahi methode hai lala 
+
+
+arr.push(); - push ab methode hai
+
+----------------------------------------------------------------------------------------
+Destructuring - main array un value ko uda liya jata hai aur usi order me daal diya jata hai
+
+let arr = [1,2,3,4,5];
+let [a,b, ,d] = arr;
+
+---------------------------------------------------------------------------------------- spread OPERATOR - main array ki saari value uthao aur use usari wali array me bikher do
+                  aisa karne se Reference paas nhi hoga balki main copy ho jayega 
+
+
+
+let arr = [1,2,3,4,5,6,7,8,9];
+
+///let arr2 = arr;
+
+let arr2 = [...arr];
+
+----------------------------------------------------------------------------------------
+Create an array with 3 fruits and print the second fruit.
+
+let fruit = ["apple", "guava", "banana"];
+
+//fruit[1] = guava
+
+
+----------------------------------------------------------------------------------------
+Add "Mango" at the end and "Pineapple" at the beginning of this array.
+
+let fruits = ["Apple","Banana"];
+fruits.push("Mango");
+fruit.unshift("Pineapple");
+
+----------------------------------------------------------------------------------------
+Replace "Banana" with "Kiwi" in the array above.
+
+let fruits = ["Apple","Banana"];
+fruits.pop();
+fruits.push("Kiwi");
+
+----------------------------------------------------------------------------------------
+what's the difference between .push() and .unshift()?
+
+.push() -> push last me add karta hai ek variable
+.unshift()-> start me add krta hai ek variable
+
+
+----------------------------------------------------------------------------------------
+Remove the last item from this array using a method:
+
+let numbers = [1,2,3,4];
+numbers.pop();
+
+----------------------------------------------------------------------------------------
+Insert "Red" and "Blue" at index 1 in this array
+
+let colors = ["Green", "Yellow"];
+colors.splice(1,0,"Red" , "Blue");
+
+----------------------------------------------------------------------------------------Extract only the middle 3 elements from this array
+
+let items = [1,2,3,4,5,6];
+let newarr = items.slice(1, 4);
+console.log(newarr);
+
+----------------------------------------------------------------------------------------
+sort this array alphabetically and then reverse it:
+
+let names = ["Zara","Arjun","Mira","Bhavya"];
+names.sort().reverse();
+
+----------------------------------------------------------------------------------------
+
+use .map() to square each number:
+
+let arr = [1,2,3,4];
+let newarr = arr.map(function(val){
+ return val*val;
+});
+
+----------------------------------------------------------------------------------------
+use .filter() to keep numbers greater than 10:
+
+let arr = [5,12 ,8, 20 , 3];
+let newarr = arr.filter(function(val){
+    return val>10;
+});
+--------------------------------------------
+
+let arr = [5,12 ,8, 20 , 3];
+let newarr = arr.filter((val) => {
+    return val>10;
+});
+
+----------------------------------------------------------------------------------------
+use .reduce() to find the sum of this array
+
+let arr = [10,20,30];
+let sum = arr.reduce(function(acc, val){
+     return acc+val;
+},0);
+
+----------------------------------------------------------------------------------------
+use .find() to get the first number less than 10;
+
+let arr = [12,15,3,8,20];
+
+let ans = arr.find(function(val){
+        return val < 10;
+});
+
+
+find hi value milti hai
+
+----------------------------------------------------------------------------------------
+use .some() to check if any student has scored below 35;
+
+let arr = [45,60,28,90];
+let ans = arr.some(function(val){
+    return val<35;
+});
+
+----------------------------------------------------------------------------------------
+use .every() to check if all numbers are even:
+
+let arr = [2,4,6,8,10];
+
+let ans = arr.every(function(val){
+    return val % 2 === 0;
+});
+
+
+----------------------------------------------------------------------------------------
+
+Destructure this array to get firstName and lastName
+
+let fullName = ["Shrey","Sharma"];
+let [firstName , lastName] = fullName;
+
+----------------------------------------------------------------------------------------
+merge two arrays using spread operator;
+
+let a = [1,2];
+let b = [3,4];
+
+let c = [...a, ...b];
+----------------------------------------------------------------------------------------
+
+Add "India" to the start of this array using spread;
+
+let countries = ["USA","UK"];
+countries = ["India" , "...countries"];
+
+----------------------------------------------------------------------------------------
+
+clone this array properly (not by Reference);
+
+let arr = [1,2,3];
+let arr2 = [...arr];
+
+----------------------------------------------------------------------------------------
+
+splice vs slice
+
+->splice aapki value hata deta hai 
+-> slice aapko value nikal k deta hai 
+
+----------------------------------------------------------------------------------------
+map vs forEach
+
+->forEach me jb aapko sabhi member k paas jana ho aur ek function ko run kr sakte ho yaha pe return nhi hot hai 
+-ye darectily naya array nhi banata hai 
+
+->map -- jb aapko naya array banana hai pichle array se to hum map ka use krte hai 
+isme return hota hai 
+
+----------------------------------------------------------------------------------------
+big blunder with .sort;
+
+[100,20,3].sort(); ///[100,20,3]->"100","20","3"(wrong)
+
+sahi tarika -
+
+arr.sort((a,b)=>a-b);
+
+---------------------------------------part6--------------------------------------------
+                                      OBJECTS
+----------------------------------------------------------------------------------------
+array ek se jayda element k liye use hote hai jbki
+
+OBJECT  - hota hai kisi ek k baare me sari jankari
+
+key-value structure
+dot vs bracket notation
+nesting and deep access
+object Destructuring
+looping: for-in , Object.keys, Object.entries
+copying objects: spread, object.assign, deep clone
+optional chaining, computed properties
+
+----------------------------------------------------------------------------------------
+let obj = {} -ye hai bank object 
+
+value agar string honi to "" k ander likhana hai number hogi to khule me likhana hai buliyan k liye true false  array hogi to array bana sakte ho aur agar function to function bana sakte ho object h to object banao
+
+create-
+---------
+let obj = {
+    name: "shrey",
+    age: 20,
+    khana: ""
+};
+
+access-
+--------
+obj.property = property ki value
+obj.name //'shrey'
+
+tarika 2-
+
+obj['age'];
+obj['name'];
+
+
+let aa = 'name';
+obj.aa -x
+
+obj[aa]; ///shrey
+
+----------------------------------------------------------------------------------------
+nesting and deep access
+
+
+
+const user = {
+    name: "shrey",
+    address: {
+        city: "Bhopal",
+        pin: 230204,
+        location: {
+            lat: 23.2,
+            lng: 77.4,
+        },
+    },
+};
+
+
+user.address.location.lng; //ise hi karte hai deep access jo . k baad . likha hai
+
+value nikne ka dusra tarika 
+
+let{lat,lng} = user.address.location
+lng likh k bhi value access kr paoge
+----------------------------------------------------------------------------------------
+
+looping: for-in , Object.keys, Object.entries
+
+let obj = {
+    name: "shrey",
+    age: 20,
+    email: "test@test.com",
+};
+
+for(variable(ex-let key) in obj){
+    console.log(key);
+    console.log(key, obj[key]);
+}
+
+---------------------------------------------------
+let obj = {
+    name: "shrey",
+    age: 20,
+    email: "test@test.com",
+};
+
+Object.keys(obj);//object ki sari key ko array me deta hai
+
+
+Object.entries(obj);//ye array k ander array banata hai
+
+
+----------------------------------------------------------------------------------------
+copying objects: spread, object.assign, deep clone
+
+spread
+--------
+let obj = {
+    name: "shrey",
+    age: 20,
+    email: "test@test.com",
+};
+
+let obj2 = {...obj}; //ye spread kr deta //same copy kr deta hai 
+
+object.assign
+---------------
+let obj = {
+    name: "shrey",
+    age: 20,
+    email: "test@test.com",
+};
+
+let obj2 = Object.assign({},obj);
+
+
+let obj2 = Object.assign({price: Infinity},obj);
+
+
+
+deep clone -object aur object ka nested object ko real bhi real copy krna 
+-------------
+let obj = {
+    name: "shrey",
+    age: 20,
+    email: "test@test.com",
+    address: {
+        city: "bhopal",
+
+    },
+};
+
+let obj2 ={...obj};
+obj2.address.city = "Indore";
+
+//jb aapka ek object nested object banta hai to aap agar use copy krte ho chahe wo spread opreter se kyu na ho jo top wali value hoti hai bs wahi real copy hoti hai 
+aapke ander k nested object fir se refrens paas krne lgte hai 
+
+aur isiliye ye kharab tarika hai 
+isko sahi tarike se copy krne k liye deep clone krna pdta hai 
+
+let obj = {
+    name: "shrey",
+    age: 20,
+    email: "test@test.com",
+    address: {
+        city: "bhopal",
+
+    },
+};
+
+JSON.stringify(obj) // ek string jaisa stucture de dega
+asli ka string bn jata hai to usme refrens wagaira ka chakkar khatam ho jata hai 
+
+JSON.parse(JSON.stringify(obj)jo bhi ans aaya hai use peast karo);//
+string ko object me change kr deta hai
+ye fir se object me change ho jayega 
+
+let obj2 = JSON.parse(JSON.stringify(obj)); //isse obj ka egject copy hoga nested ka bich 
+
+obj2.address.city = "indore";
+
+
+//jb dekho ki ek obj k ander obj hai to aap use spread opreter se copy nhi karoge use deep clone karoge using let obj2 = JSON.parse(JSON.stringify(obj));
+
+----------------------------------------------------------------------------------------
+optional chaining-
+--------------------
+
+
+let obj = {
+    name: "shrey",
+    age: 20,
+    email: "test@test.com",
+    address: {
+        city: "bhopal",
+
+    },
+};
+
+obj.address.city; //ye sahi tha
+aisa ho sakta hai ki addresses koi kr de like this
+
+let obj = {
+    name: "shrey",
+    age: 20,
+    email: "test@test.com",
+    addresses: {
+        city: "bhopal",
+
+    },
+};
+obj.address.city; ab ye error de raha hai
+
+
+obj?.address?.city; //ab ye error nhi dega kyu nhi deta bcz ? ka matalab ho bhi sakta hai aur nhi bhi 
+
+
+-----------------------
+ computed properties-
+-----------------------
+let role = "admin";
+
+let obj = {
+    name: "shrey",
+    age: 20,
+    email: "test@test.com",
+    addresses: {
+        city: "bhopal",
+
+    },
+    [role]: "harsh",
+};
+
+//role object me chala jayega ya bole to jud jayega matalab role = admin hoga isse admin ki value shrey ho jayegi aur ye object me include ho jata hai 
+
+let role = "admin";
+
+let obj = {
+    name: "shrey",
+    age: 20,
+    email: "test@test.com",
+    addresses: {
+        city: "bhopal",
+   admin: "harsh",
+    },
+   
+};
+
+----------------------------------------------------------------------------------------
+Create an object for a student with name, age, and isEnrolled.
+
+let obj ={
+    name: "shrey",
+    age: 26,
+    isEnrolled: true,
+}
+
+----------------------------------------------------------------------------------------
+
+can an object key be a number or boolean? try this
+
+
+const obj = {
+    true: "yes",
+    42: "answer",
+};
+console.log(obj[42]);
+
+----------------------------------------------------------------------------------------
+access the value of "first-name" from this object;
+
+const user = {
+    "first-name": "Harsh";
+};
+
+
+user.first-name -X this is nit Allow
+user["first-name"]// ye sahi hai
+
+----------------------------------------------------------------------------------------
+
+given a dynamic key let key = "age", how will you access user[key]?
+
+let key = "age";
+const user = {
+    age: 26,
+
+};
+
+user[key;]
+
+----------------------------------------------------------------------------------------from the object below , print the latitude;
+
+const locations ={
+    city: "Bhopal",
+    coordinates: {
+        lat: 23.2,
+        lng: 77.4,
+    },
+};
+
+locations.coordinates.lat
+
+
+----------------------------------------------------------------------------------------
+what will happen if coordinates is missing? how can you prevent errors?
+
+
+const locations ={
+    city: "Bhopal",
+    coordinates: {
+        lat: 23.2,
+        lng: 77.4,
+    },
+};
+
+locations?.coordinates?.lat
+
+const locations ={
+    city: "Bhopal",
+    coordinates: {
+        lat: 23.2,
+        lng: 77.4,
+    },
+};
+
+----------------------------------------------------------------------------------------
+Destructure the city and lat from the location object above.
+
+const locations ={
+    city: "Bhopal",
+    coordinates: {
+        lat: 23.2,
+        lng: 77.4,
+    },
+};
+
+let {city} = locations;
+let {lat} = locations.coordinate;
+
+
+----------------------------------------------------------------------------------------
+
+Destructure the key "first-name" as a variable called firstName.
+
+const user = {
+    "first-name": "Harsh",
+};
+
+let {"first-name": firstName} = user;
+
+
+----------------------------------------------------------------------------------------
+use for-in to log all keys in this object:
+
+const course = {
+    title: "JavaScript",
+    duration: "4 weeks",
+};
+
+for(let key in course){
+    console.log(key);
+}
+
+
+----------------------------------------------------------------------------------------
+use object.entries() to print all key-value pairs as:
+
+//title: JavaScript
+//duration: 4weeks
+
+const course = {
+    title: "JavaScript",
+    duration: "4 weeks",
+};
+
+Object.entries(course).forEach(function(val){
+    console.log(val[0]+": " + val[1]);
+});
+
+
+----------------------------------------------------------------------------------------
+const original = {a: 1,b:2 };
+const copy = {...original};
+
+
+----------------------------------------------------------------------------------------
+const obj1 = {info: {score: 80 }};
+const clone = {...obj1 };
+clone.info.score = 100;
+console.log(obj1.info.score);//?
+
+
+----------------------------------------------------------------------------------------
+Deepclone the obj1 safely.
+
+const obj1 = {info: { score: 80 }};
+let newobj = JSON.parse(JSON.stringify(obj1));
+newobj.info.score = 100;
+
+
+----------------------------------------------------------------------------------------
+Rewrite this safely using optional chaining 
+
+const person = {};//chal jayega
+console.log(person.profile.name);//X
+
+
+----------------------------------------------------------------------------------------
+use a variable to dynamically assign a property.
+
+const key = "role";
+let obj = {
+    name: "harsh",
+    [key]: "admin",
+};
+
+
+----------------------------------------------------------------------------------------
+deep copy vs salo copy
+
+ek obj hai uske ander ek aur obj hai to ise nested obj khte hai to ise ... mtlb spread operator se copy kr bhi logo ek naye variable me fir bhi ye work nhi karega 
+
+const a = {score: 90};
+const b = a;
+b.score = 50;
+console.log(a.score); //50 X (changed original)
+
+iska matalab hai aap refrens type value darect copy nhi kr sakte hai ab agar aap spread operator ka use krte ho to es wale work krega  pr ye nested me work nhi karega kyuki nested object spread operator se darectly copy nhi arte hai  mtlb real copy nhi hota hai blki uska ek refrens paas ho jata hai  
+isko handle krne k liye hum JSON.stringify ka use krte hai aur object paas krte hai jisse ye ye string me change ho jata hai aur fir use parse  krke  use fir se naye object save kate hai ye aap nested object ka real copy kr paayege 
+
+
